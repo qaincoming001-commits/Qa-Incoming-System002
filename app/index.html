@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>Qa Incoming System</title>
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+<nav class="navbar">
+  <div class="navbar-left">
+    <img src="assets/images/LogoBar1_Nutrix.png" class="navbar-logo" />
+    <span class="navbar-title">Qa Incoming Meat & Ingredient</span>
+  </div>
+
+  <div class="navbar-right">
+    <a href="index.html" class="nav-link active">หน้าแรก</a>
+    <a href="form.html" class="btn-add">+ เพิ่มข้อมูล</a>
+  </div>
+</nav>
+
+  <!-- Main -->
+  <main class="container">
+
+  <!-- ===== Summary Count ===== -->
+  <div class="summary-bar">
+    <div class="summary-item meat">
+      🥩<span id="countMeat">0</span>
+    </div>
+    <div class="summary-item ingredient">
+      🧂<span id="countIngredient">0</span>
+    </div>
+    <div class="summary-item total">
+      📦<span id="countTotal">0</span>
+    </div>
+  </div>
+
+
+    <!-- ===== Search & Filter ===== -->
+    <div class="filter-bar">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="ค้นหาชื่อวัตถุดิบ หรือ Supplier..."
+      />
+
+      <select id="typeFilter">
+        <option value="">ทุกประเภท</option>
+        <option value="Meat">Meat</option>
+        <option value="Ingredient">Ingredient</option>
+      </select>
+    </div>
+
+    <!-- ===== Card Grid (ตัวเดียวเท่านั้น) ===== -->
+    <div id="ingredientGrid" class="card-grid">
+      <!-- JS จาก Supabase จะ render card ตรงนี้ -->
+    </div>
+
+  </main>
+
+  <!-- JS -->
+  <script type="module" src="js/delete.js"></script>
+  <script type="module" src="js/index.js"></script>
+  <script src="js/filter.js"></script>
+
+  <!-- ===== Snackbar (Undo) ===== -->
+  <div id="snackbar" class="snackbar">
+    ลบข้อมูลเรียบร้อยแล้ว
+    <button id="undoBtn">Undo</button>
+  </div>
+  
+  <div id="toast" class="toast"></div>
+
+</body>
+</html>

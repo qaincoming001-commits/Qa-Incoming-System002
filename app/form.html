@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>เพิ่ม / แก้ไขวัตถุดิบ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/form.css" />
+</head>
+<body>
+
+ <!-- Navbar -->
+<nav class="navbar">
+  <div class="navbar-left">
+    <img src="assets/images/LogoBar1_Nutrix.png" class="navbar-logo" />
+    <span class="navbar-title">Qa Incoming Meat & Ingredient</span>
+  </div>
+
+  <div class="navbar-right">
+    <a href="index.html" class="nav-link active">หน้าแรก</a>
+  </div>
+</nav>
+
+  <!-- ===== PAGE ===== -->
+  <main class="container">
+    <h2 class="page-title">เพิ่มวัตถุดิบ</h2>
+
+    <!-- ❗ ต้องมี id ตรงกับ JS -->
+    <form id="ingredientForm" class="ingredient-form">
+
+      <!-- ชื่อ -->
+      <div class="form-group">
+        <label for="name">ชื่อวัตถุดิบ</label>
+        <input
+          type="text"
+          id="name"
+          placeholder="เช่น เนื้อวัวสไลด์"
+          required
+        />
+      </div>
+
+      <!-- Supplier -->
+      <div class="form-group">
+        <label for="supplier">Supplier</label>
+        <input
+          type="text"
+          id="supplier"
+          placeholder="ชื่อผู้จำหน่าย"
+        />
+      </div>
+
+      <!-- ประเภท -->
+      <div class="form-group">
+        <label for="category">ประเภท</label>
+        <select id="category" required>
+          <option value="">-- เลือกประเภท --</option>
+          <option value="Meat">Meat</option>
+          <option value="Ingredient">Ingredient</option>
+        </select>
+      </div>
+
+      <!-- คำอธิบาย -->
+      <div class="form-group">
+        <label for="description">คำอธิบายเพิ่มเติม</label>
+        <textarea
+          id="description"
+          rows="4"
+          placeholder="รายละเอียดวัตถุดิบ"
+        ></textarea>
+      </div>
+
+      <!-- รูปผ่านมาตรฐาน (ยังไม่ต่อ storage) -->
+      <div class="form-group">
+        <label for="goodImage">รูปผ่านมาตรฐาน</label>
+        <input type="file" id="goodImage" accept="image/*" />
+        <img id="goodPreview" class="image-preview" />
+      </div>
+
+      <!-- รูปไม่ผ่านมาตรฐาน -->
+      <div class="form-group">
+        <label for="badImage">รูปไม่ผ่านมาตรฐาน</label>
+        <input type="file" id="badImage" accept="image/*" />
+        <img id="badPreview" class="image-preview" />
+      </div>
+
+            <!-- ===== SPEC PDF ===== -->
+      <div class="form-group">
+        <label>
+          Spec (PDF)
+        </label>
+        <input
+          type="file"
+          id="specPdfInput"
+          accept="application/pdf"
+        />
+        <small class="form-hint">
+          รองรับเฉพาะไฟล์ PDF
+        </small>
+      </div>
+
+      <!-- ปุ่ม -->
+      <div class="form-actions">
+        <button type="submit" class="btn-save">
+          บันทึกข้อมูล
+        </button>
+
+        <a href="index.html" class="btn-cancel">
+          ยกเลิก
+        </a>
+      </div>
+
+    </form>
+  </main>
+
+  <!-- JS -->
+  <script type="module" src="js/form.js"></script>
+</body>
+</html>

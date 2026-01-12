@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>รายละเอียดวัตถุดิบ</title>
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/form.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+<nav class="navbar">
+  <div class="navbar-left">
+    <img src="assets/images/LogoBar1_Nutrix.png" class="navbar-logo" />
+    <span class="navbar-title">Qa Incoming Meat & Ingredient</span>
+  </div>
+  <div class="navbar-right">
+    <a href="index.html" class="nav-link active">หน้าแรก</a>
+  </div>
+</nav>
+
+  <!-- Detail -->
+<main class="container detail-page">
+
+  <!-- Header -->
+  <div class="detail-header">
+    <button class="btn-back" onclick="history.back()">← กลับ</button>
+    <h1 id="detailName"></h1>
+    <span id="detailType" class="badge"></span>
+  </div>
+
+  <!-- Info -->
+  <div class="detail-info">
+    <div class="info-row">
+      <strong>Supplier:</strong>
+      <span id="detailSupplier"></span>
+    </div>
+
+    <div class="info-row">
+      <strong>รายละเอียด:</strong>
+      <span id="detailDescription"></span>
+    </div>
+  </div>
+
+<!-- SPEC PDF -->
+  <div class="spec-section" id="specSection" style="display:none;">
+    <a id="specPdfLink" class="btn-spec" target="_blank">
+      📄 ดูไฟล์ Spec (PDF)
+    </a>
+  </div>
+
+  <!-- Images -->
+<div class="detail-images">
+  <div class="qa-image-card pass">
+    <div class="qa-image-header">
+      <span class="qa-status-dot pass"></span>
+      ผ่านมาตรฐาน
+    </div>
+    <img id="goodImage" class="qa-image" />
+  </div>
+
+  <div class="qa-image-card fail">
+    <div class="qa-image-header">
+      <span class="qa-status-dot fail"></span>
+      ไม่ผ่านมาตรฐาน
+    </div>
+    <img id="badImage" class="qa-image" />
+  </div>
+</div>
+
+  <!-- Actions -->
+  <div class="detail-actions">
+    <a id="editBtn" class="btn btn-edit-detail">แก้ไขข้อมูล</a>
+  </div>
+
+</main>
+
+<!-- IMAGE MODAL -->
+<div id="imageModal" class="image-modal">
+  <span class="image-modal-close">&times;</span>
+  <img id="modalImage" />
+</div>
+
+<!-- Image Modal -->
+<div id="imageModal" class="image-modal">
+  <span class="modal-close">&times;</span>
+  <img id="modalImage" />
+</div>
+
+<!-- ===== Loading Overlay ===== -->
+<div id="loadingOverlay" class="loading-overlay">
+  <div class="loading-card">
+    <div class="spinner"></div>
+    <p>กำลังโหลดข้อมูลวัตถุดิบ...</p>
+  </div>
+</div>
+
+
+  <script type="module" src="js/detail.js"></script>
+</body>
+
+</html>
