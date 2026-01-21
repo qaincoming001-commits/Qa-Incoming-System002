@@ -7,106 +7,102 @@
 
 body {
   height: 100vh;
-  background:
-    radial-gradient(circle at top, #3a0d0d, #000),
-    url("https://images.unsplash.com/photo-1604908177522-7eaa4b4f8f87");
-  background-size: cover;
-  background-blend-mode: multiply;
-  color: #fff;
-  overflow: hidden;
-}
-
-/* Smoke effect */
-.smoke {
-  position: absolute;
-  width: 200%;
-  height: 200%;
-  background: url("https://i.imgur.com/3z5ZKkX.png");
-  animation: smoke 60s linear infinite;
-  opacity: 0.15;
-}
-
-@keyframes smoke {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.intro {
-  height: 100%;
+  background: #f6f6f6;
+  color: #222;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
+/* =========================
+   INTRO CARD
+   ========================= */
 .card {
-  background: rgba(0,0,0,0.6);
-  border: 2px solid rgba(255,80,0,0.5);
-  padding: 60px 80px;
-  border-radius: 25px;
+  background: #ffffff;
+  padding: 56px 72px;
+  border-radius: 18px;
   text-align: center;
-  box-shadow: 0 0 80px rgba(255,80,0,0.4);
-  animation: fireGlow 3s infinite alternate;
+  width: 420px;
+
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.08),
+    0 4px 10px rgba(0, 0, 0, 0.04);
 }
 
-@keyframes fireGlow {
-  from { box-shadow: 0 0 40px rgba(255,80,0,0.3); }
-  to { box-shadow: 0 0 90px rgba(255,120,0,0.8); }
-}
-
+/* =========================
+   TEXT
+   ========================= */
 .logo {
-  font-size: 46px;
-  letter-spacing: 4px;
-  color: #ff4d00;
-  text-shadow: 0 0 25px rgba(255,80,0,0.8);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #b71c1c;
 }
 
 .subtitle {
-  color: #ffb347;
-  margin-bottom: 25px;
+  font-size: 14px;
+  color: #777;
+  margin-top: 6px;
 }
 
 .divider {
-  width: 120px;
+  width: 48px;
   height: 3px;
-  background: linear-gradient(90deg, #ff4d00, #ffb347);
-  margin: 20px auto;
+  background: #b71c1c;
+  margin: 22px auto;
+  border-radius: 2px;
 }
 
 .desc {
-  font-size: 15px;
-  opacity: 0.9;
-  margin-bottom: 30px;
+  font-size: 14px;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 28px;
 }
 
+/* =========================
+   PROGRESS
+   ========================= */
 .progress {
   width: 100%;
-  height: 8px;
-  background: rgba(255,255,255,0.2);
+  height: 6px;
+  background: #eee;
   border-radius: 10px;
   overflow: hidden;
-  margin-bottom: 30px;
+  margin-bottom: 28px;
 }
 
 .bar {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #ff4d00, #ffb347);
-  transition: width 1s linear;
+  background: #b71c1c;
+  transition: width 0.6s ease;
 }
 
+/* =========================
+   BUTTON
+   ========================= */
 button {
-  padding: 14px 40px;
-  border-radius: 30px;
+  width: 100%;
+  padding: 14px 0;
+  border-radius: 10px;
   border: none;
-  background: linear-gradient(90deg, #ff4d00, #ffb347);
-  color: #000;
-  font-weight: bold;
-  letter-spacing: 2px;
+
+  background: #b71c1c;
+  color: #fff;
+
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+
   cursor: pointer;
-  transition: all 0.3s;
+  transition: all 0.2s ease;
 }
 
 button:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 40px rgba(255,120,0,0.8);
+  background: #9f1818;
+}
+
+button:active {
+  transform: translateY(1px);
 }

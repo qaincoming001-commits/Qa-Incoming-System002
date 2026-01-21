@@ -20,7 +20,17 @@
   <div class="navbar-right">
     <a href="index.html" class="nav-link active">หน้าแรก</a>
     <a href="form.html" class="btn-add">+ เพิ่มข้อมูล</a>
+
+    <button id="logoutBtn" class="btn-logout">
+      <span class="logout-icon">➜]</span>
+      Logout
+    </button>
   </div>
+
+  <script type="module">
+    import { logout } from "./js/auth-action.js";
+    document.getElementById("logoutBtn").addEventListener("click", logout);
+  </script>
 </nav>
 
   <!-- Main -->
@@ -66,6 +76,8 @@
   <script type="module" src="js/delete.js"></script>
   <script type="module" src="js/index.js"></script>
   <script src="js/filter.js"></script>
+  <script type="module" src="js/auth-guard.js"></script>
+
 
   <!-- ===== Snackbar (Undo) ===== -->
   <div id="snackbar" class="snackbar">
