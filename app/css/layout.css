@@ -218,3 +218,16 @@
 .navbar-logo:hover {
   transform: scale(1.05);
 }
+@media (max-width: 640px) {
+  .navbar {
+    padding: 0 16px;
+  }
+
+  .navbar-title {
+    font-size: 16px;
+  }
+
+  .navbar-right {
+    gap: 12px;
+  }
+}

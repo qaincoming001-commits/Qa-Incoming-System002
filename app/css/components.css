@@ -909,3 +909,27 @@ input[type="file"]:hover {
   font-size: 14px;
   opacity: 0.85;
 }
+@media (max-width: 640px) {
+  .card {
+    padding: 14px;
+  }
+
+  .card-title {
+    font-size: 15px;
+  }
+
+  .card-meta {
+    font-size: 12px;
+  }
+}
+@media (max-width: 640px) {
+  .ingredient-form {
+    padding: 20px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 16px; /* ป้องกัน iOS zoom */
+  }
+}

@@ -259,3 +259,54 @@ body {
     border-radius: 0;
   }
 }
+/* ======================================
+   MOBILE LOGIN LAYOUT
+====================================== */
+@media (max-width: 768px) {
+
+  /* layout หลัก */
+  .login-container {
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* ซ่อน banner ด้านซ้าย */
+  .login-left {
+    display: none;
+  }
+
+  /* ส่วนฟอร์ม */
+  .login-right {
+    width: 100%;
+    padding: 24px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* กล่องฟอร์ม */
+  .login-box {
+    width: 100%;
+    max-width: 380px;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  }
+
+  /* โลโก้ */
+  .login-logo {
+    margin-bottom: 20px;
+  }
+
+  /* input ใหญ่พอสำหรับมือถือ */
+  .login-box input {
+    font-size: 16px; /* ป้องกัน iOS zoom */
+    padding: 12px 14px;
+  }
+
+  /* ปุ่ม login */
+  .login-box button {
+    height: 44px;
+    font-size: 15px;
+  }
+}

@@ -19,3 +19,15 @@ img {
   max-width: 100%;
   display: block;
 }
+/* Mobile touch improvement */
+@media (max-width: 768px) {
+  button,
+  .btn-add,
+  .btn-save,
+  .btn-cancel,
+  .btn-edit,
+  .btn-delete,
+  .btn-logout {
+    min-height: 44px; /* Apple guideline */
+  }
+}
