@@ -2,7 +2,7 @@ import { supabase } from "./supabase.js";
 
 /* =========================
    TOAST
-   ========================= */
+========================= */
 function showToast(message, type = "error") {
   const toast = document.getElementById("toast");
   if (!toast) return;
@@ -16,8 +16,8 @@ function showToast(message, type = "error") {
 }
 
 /* =========================
-   LOGIN WITH LOADING (FIXED)
-   ========================= */
+   LOGIN
+========================= */
 let isLoggingIn = false;
 
 export async function login(email, password) {
@@ -25,8 +25,6 @@ export async function login(email, password) {
   isLoggingIn = true;
 
   const btn = document.getElementById("loginBtn");
-
-  // 👉 เริ่ม loading
   if (btn) {
     btn.classList.add("loading");
     btn.disabled = true;
@@ -35,11 +33,15 @@ export async function login(email, password) {
   try {
     const { error } = await supabase.auth.signInWithPassword({
       email,
-      password
+      password,
     });
 
     if (error) {
-      showToast("Email หรือ Password ไม่ถูกต้อง");
+      if (error.message === "Invalid login credentials") {
+        showToast("อีเมลหรือรหัสผ่านไม่ถูกต้อง", "error");
+      } else {
+        showToast("ไม่สามารถเข้าสู่ระบบได้", "error");
+      }
       throw error;
     }
 
@@ -52,9 +54,7 @@ export async function login(email, password) {
   } catch (err) {
     console.error(err);
   } finally {
-    // 👉 หยุด loading (กรณี error)
     isLoggingIn = false;
-
     if (btn) {
       btn.classList.remove("loading");
       btn.disabled = false;
@@ -64,12 +64,12 @@ export async function login(email, password) {
 
 /* =========================
    LOGOUT
-   ========================= */
+========================= */
 export async function logout() {
   const { error } = await supabase.auth.signOut();
 
   if (error) {
-    showToast("ไม่สามารถออกจากระบบได้");
+    showToast("ไม่สามารถออกจากระบบได้", "error");
     return;
   }
 

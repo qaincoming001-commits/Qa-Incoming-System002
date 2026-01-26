@@ -8,21 +8,23 @@
   <link rel="stylesheet" href="css/login.css">
 </head>
 <body>
+
 <div class="login-wrapper">
 
   <div class="login-left">
 
-  <!-- LOGO -->
-  <img src="assets/images/Logo_Login.png" alt="Company Logo" class="brand-logo">
-  <h1>Material Management System</h1>
-  <p>
-    ระบบจัดการข้อมูลวัตถุดิบภายในบริษัท  
-    สำหรับการบันทึก ตรวจสอบ และควบคุมข้อมูลอย่างเป็นระบบ
-  </p>
-  <div class="tag">INTERNAL COMPANY SYSTEM</div>
-  <!-- BANNER IMAGE -->
-  <img src="assets/images/Nutrix_2.png" alt="System Illustration" class="brand-image">
-</div>
+    <!-- LOGO -->
+    <img src="assets/images/Logo_Login.png" alt="Company Logo" class="brand-logo">
+    <h1>Material Management System</h1>
+    <p>
+      ระบบจัดการข้อมูลวัตถุดิบภายในบริษัท  
+      สำหรับการบันทึก ตรวจสอบ และควบคุมข้อมูลอย่างเป็นระบบ
+    </p>
+    <div class="tag">INTERNAL COMPANY SYSTEM</div>
+
+    <!-- BANNER IMAGE -->
+    <img src="assets/images/Nutrix_2.png" alt="System Illustration" class="brand-image">
+  </div>
 
   <div class="login-right">
     <div class="login-box">
@@ -40,7 +42,6 @@
           <span class="btn-text">Login</span>
           <span class="spinner"></span>
         </button>
-
       </form>
 
       <div class="login-footer">
@@ -51,19 +52,22 @@
 
 </div>
 
-  <script type="module">
-    import { login } from "./js/auth-action.js";
+<!-- ✅ TOAST (จำเป็นมาก) -->
+<div id="toast" class="toast"></div>
 
-    document.getElementById("loginForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      login(
-        document.getElementById("email").value,
-        document.getElementById("password").value
-      );
-    });
-  </script>
-  <script type="module" src="js/redirect-if-login.js"></script>
+<script type="module">
+  import { login } from "./js/auth-action.js";
 
+  document.getElementById("loginForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    login(
+      document.getElementById("email").value,
+      document.getElementById("password").value
+    );
+  });
+</script>
+
+<script type="module" src="js/redirect-if-login.js"></script>
 
 </body>
 </html>
