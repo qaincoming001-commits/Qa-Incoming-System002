@@ -16,10 +16,9 @@ if (!id) {
 ===================== */
 const modal = document.getElementById("imageModal");
 const modalImage = document.getElementById("modalImage");
-const closeModal = document.querySelector(".modal-close");
+const closeModal = document.querySelector(".image-modal-close, .modal-close");
 const loading = document.getElementById("loadingOverlay");
 
-// 🔹 PDF
 const specSection = document.getElementById("specSection");
 const specPdfLink = document.getElementById("specPdfLink");
 
@@ -27,21 +26,25 @@ const specPdfLink = document.getElementById("specPdfLink");
    MODAL
 ===================== */
 function openModal(src) {
-  if (!src) return;
+  if (!src || !modal) return;
   modalImage.src = src;
   modal.style.display = "flex";
 }
 
-closeModal.addEventListener("click", () => {
-  modal.style.display = "none";
-});
+if (closeModal) {
+  closeModal.addEventListener("click", () => {
+    modal.style.display = "none";
+  });
+}
 
-modal.addEventListener("click", (e) => {
-  if (e.target === modal) modal.style.display = "none";
-});
+if (modal) {
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.style.display = "none";
+  });
+}
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") modal.style.display = "none";
+  if (e.key === "Escape" && modal) modal.style.display = "none";
 });
 
 /* =====================
@@ -63,7 +66,7 @@ async function loadDetail() {
     return;
   }
 
-  /* ---------- TEXT INFO ---------- */
+  /* ---------- TEXT ---------- */
   document.getElementById("detailName").textContent = data.name;
   document.getElementById("detailSupplier").textContent = data.supplier;
   document.getElementById("detailDescription").textContent =
@@ -76,25 +79,23 @@ async function loadDetail() {
 
   /* ---------- GOOD IMAGE ---------- */
   const goodImg = document.getElementById("goodImage");
-  const goodBox = goodImg.closest(".image-box");
+  const goodBox = goodImg.closest(".qa-image-card");
 
   if (data.good_image_url) {
     goodImg.src = data.good_image_url;
-    goodImg.classList.add("detail-image");
     goodImg.onclick = () => openModal(data.good_image_url);
-  } else {
+  } else if (goodBox) {
     goodBox.style.display = "none";
   }
 
   /* ---------- BAD IMAGE ---------- */
   const badImg = document.getElementById("badImage");
-  const badBox = badImg.closest(".image-box");
+  const badBox = badImg.closest(".qa-image-card");
 
   if (data.bad_image_url) {
     badImg.src = data.bad_image_url;
-    badImg.classList.add("detail-image");
     badImg.onclick = () => openModal(data.bad_image_url);
-  } else {
+  } else if (badBox) {
     badBox.style.display = "none";
   }
 
@@ -104,7 +105,7 @@ async function loadDetail() {
     specSection.style.display = "block";
   }
 
-  /* ---------- EDIT BUTTON ---------- */
+  /* ---------- EDIT ---------- */
   const editBtn = document.getElementById("editBtn");
   if (editBtn) {
     editBtn.href = `form.html?id=${id}`;
